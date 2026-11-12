@@ -428,7 +428,11 @@ export default function LatestHappenings() {
 
                   {/* Full Description */}
                   <div className="space-y-3 text-slate-600 text-sm leading-relaxed">
-                    <p>{selectedHappening.description}</p>
+                    {selectedHappening.description
+                      .split("\n\n")
+                      .map((paragraph, idx) => (
+                        <p key={idx}>{paragraph}</p>
+                      ))}
                   </div>
 
                   {/* Key Highlights */}
