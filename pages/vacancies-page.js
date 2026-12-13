@@ -210,6 +210,8 @@ const SCHOOL_CONTACTS = [
 const GOOGLE_MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=D.A.V.+Subathu,+Kalyan,+Subathu,+Solan,+HP+173206";
 
+const LAST_DATE_TO_APPLY = "31st December, 2026";
+
 function groupJobsForTable(jobList) {
   const groups = [];
   for (const job of jobList) {
@@ -329,7 +331,7 @@ export default function VacanciesPage() {
                   Last Date to Apply
                 </div>
                 <p className="text-base md:text-lg font-bold text-white">
-                  Before 20th December, 2026
+                  Before {LAST_DATE_TO_APPLY}
                 </p>
               </div>
 
@@ -662,7 +664,7 @@ export default function VacanciesPage() {
 
             <span className="inline-flex items-center gap-2 self-start md:self-auto rounded-full bg-amber-100 border border-amber-200 px-4 py-1.5 text-sm font-semibold text-amber-900">
               <Calendar className="h-4 w-4 text-amber-700" />
-              Submit before 20th December, 2026
+              Submit before {LAST_DATE_TO_APPLY}
             </span>
           </div>
 
@@ -683,7 +685,7 @@ export default function VacanciesPage() {
                   davsubathu@gmail.com
                 </a>
                 ), WhatsApp, or Speed Post before{" "}
-                <strong className="text-slate-900">20th December, 2026</strong>.
+                <strong className="text-slate-900">{LAST_DATE_TO_APPLY}</strong>.
               </p>
             </div>
 
@@ -734,7 +736,7 @@ export default function VacanciesPage() {
             Applicants should send their resume on the given email address{" "}
             <strong className="text-slate-900">davsubathu@gmail.com</strong> /
             WhatsApp &amp; Speed Post before{" "}
-            <strong className="text-slate-900">20th December, 2026</strong>. The
+            <strong className="text-slate-900">{LAST_DATE_TO_APPLY}</strong>. The
             date of interview will be given through email / WhatsApp and
             telephone information. Applicants are directed to download the{" "}
             <strong className="text-slate-900">
@@ -1001,7 +1003,7 @@ export default function VacanciesPage() {
                   </strong>{" "}
                   / WhatsApp &amp; Speed Post before{" "}
                   <strong className="text-slate-900">
-                    20th December, 2026
+                    {LAST_DATE_TO_APPLY}
                   </strong>
                   .
                 </p>
