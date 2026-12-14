@@ -1,129 +1,126 @@
+import Head from "next/head";
+import Link from "next/link";
+import { ClipboardCheck, FileText, UserCheck, ArrowRight } from "lucide-react";
+import PageHero from "@/components/PageHero";
+import WhyChooseGrid from "@/components/WhyChooseGrid";
+import CallToActionBanner from "@/components/CallToActionBanner";
+
+const ADMISSION_STEPS = [
+  {
+    step: "01",
+    title: "Step 1: Application",
+    description:
+      "Connect with our school office or complete the enquiry process to initiate admission and ensure required documents are attached.",
+    icon: FileText,
+  },
+  {
+    step: "02",
+    title: "Step 2: Assessment",
+    description:
+      "Students attend an informal interaction or short assessment session so faculty can understand their readiness and learning needs.",
+    icon: ClipboardCheck,
+  },
+  {
+    step: "03",
+    title: "Step 3: Enrollment",
+    description:
+      "Complete the enrollment formalities by submitting the admission form, verification documents, and applicable fee details.",
+    icon: UserCheck,
+  },
+];
+
 const Admissions = () => {
-    return (
-      <div>
-        {/* Header Section */}
-        <section className="bg-gradient-to-r from-green-500 to-blue-500 text-white py-20">
-          <div className="container mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Admissions Open for 2026
-            </h1>
-            <p className="text-lg md:text-xl">
-              Join our vibrant community of learners. Applications are now open!
-            </p>
-          </div>
-        </section>
-  
+  return (
+    <>
+      <Head>
+        <title>Admissions — D.A.V. (Devbhoomi Adarsh Vidyalaya), Subathu</title>
+        <meta
+          name="description"
+          content="Admissions open for Classes Nursery to 10 at D.A.V. Subathu. Review the 3-step admission process and contact our office."
+        />
+      </Head>
+
+      <div className="space-y-12 md:space-y-16 pb-10">
+        <PageHero
+          eyebrow="Session 2026 · Classes Nursery to 10"
+          title="Admissions Open at D.A.V. Subathu"
+          subtitle="Join our vibrant learning community in Subathu. Applications and campus visit enquiries are open for the academic session."
+          primaryAction={{ label: "Enquire Now", href: "/contact" }}
+          secondaryAction={{
+            label: "Fee Structure & Disclosures",
+            href: "/mandatory-disclosure",
+          }}
+        />
+
         {/* Admission Process */}
-        <section className="py-16 bg-gray-50">
-          <div className="container mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-8 text-gray-800">
-              Admission Process
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-              {/* Step 1 */}
-              <div className="p-6 bg-white border rounded-lg shadow-md">
-                <h3 className="text-xl font-semibold mb-4 text-blue-600">
-                  Step 1: Application
-                </h3>
-                <p className="text-gray-600">
-                  Fill out our online application form to begin the admissions
-                  process. Ensure all required documents are attached.
-                </p>
-              </div>
-              {/* Step 2 */}
-              <div className="p-6 bg-white border rounded-lg shadow-md">
-                <h3 className="text-xl font-semibold mb-4 text-blue-600">
-                  Step 2: Assessment
-                </h3>
-                <p className="text-gray-600">
-                  Attend a short assessment session to help us understand your
-                  strengths and identify the best opportunities for you.
-                </p>
-              </div>
-              {/* Step 3 */}
-              <div className="p-6 bg-white border rounded-lg shadow-md">
-                <h3 className="text-xl font-semibold mb-4 text-blue-600">
-                  Step 3: Enrollment
-                </h3>
-                <p className="text-gray-600">
-                  Complete the enrollment process by submitting the required
-                  fees and documentation.
-                </p>
-              </div>
+        <section
+          aria-labelledby="admission-process-heading"
+          className="rounded-2xl md:rounded-3xl border border-slate-200 bg-slate-50/80 px-5 sm:px-8 md:px-10 py-10 md:py-12"
+        >
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-blue-700 mb-1.5">
+                How to Enroll
+              </p>
+              <h2
+                id="admission-process-heading"
+                className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900"
+              >
+                Admission Process
+              </h2>
             </div>
+            <Link
+              href="/contact"
+              className="btn-press inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-900 self-start md:self-auto"
+            >
+              Contact Admission Office
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-        </section>
-  
-        {/* Features Section */}
-        <section className="py-16 bg-white">
-          <div className="container mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-8 text-gray-800">
-              Why Choose Our School?
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-              {/* Feature 1 */}
-              <div className="p-6 border rounded-lg shadow hover:shadow-lg transition duration-300">
-                <img
-                  src="/Academic_Excellence.jpg"
-                  alt="Academic Excellence"
-                  className="w-full h-60 object-cover mx-auto mb-2 rounded"
-                />
-                <h3 className="text-xl font-semibold mb-2">Academic Excellence</h3>
-                <p className="text-gray-600">
-                  Our curriculum is designed to inspire creativity and critical
-                  thinking.
-                </p>
-              </div>
 
-              {/* Feature 2 */}
-              <div className="p-6 border rounded-lg shadow hover:shadow-lg transition duration-300">
-                <img
-                  src="/ExtraCurricular.png"
-                  alt="Extracurricular Activities"
-                  className="w-full h-60 object-cover mx-auto mb-2 rounded"
-                />
-                <h3 className="text-xl font-semibold mb-2">
-                  Extracurricular Activities
-                </h3>
-                <p className="text-gray-600">
-                  From sports to arts, we provide a holistic learning experience.
-                </p>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {ADMISSION_STEPS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <article
+                  key={item.step}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700 border border-blue-200">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="text-xs font-bold tracking-widest text-slate-400">
+                      {item.step}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {item.description}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </section>
 
-              {/* Feature 3 */}
-              <div className="p-6 border rounded-lg shadow hover:shadow-lg transition duration-300">
-                <img
-                  src="/Expert_teachers.jpeg" 
-                  alt="Expert Teachers"
-                  className="w-full h-60 object-cover mx-auto mb-2 rounded"
-                />
-                <h3 className="text-xl font-semibold mb-2">Expert Teachers</h3>
-                <p className="text-gray-600">
-                  Our dedicated and experienced staff ensure quality education.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-  
-        {/* Call to Action */}
-        <section className="py-16 bg-gradient-to-r from-blue-500 to-purple-600 text-white">
-          <div className="container mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-4">
-              Ready to Join Our School?
-            </h2>
-            <p className="text-lg mb-6">
-              Don’t miss this opportunity to be part of a community that nurtures
-              learning and growth.
-            </p>
-            <a href="/contact" className="bg-white text-blue-600 px-6 py-3 rounded-lg shadow-lg hover:bg-gray-100 transition duration-300">
-            Apply Now
-            </a>
-          </div>
-        </section>
+        {/* Reused Why Choose Grid from Homepage */}
+        <WhyChooseGrid
+          id="why-choose-admissions"
+          heading="Why Choose Our School?"
+        />
+
+        <CallToActionBanner
+          heading="Ready to Join Our School?"
+          description="Reach out to our admissions desk to schedule a campus tour or submit an admission enquiry."
+          primaryAction={{ label: "Apply / Contact Us", href: "/contact" }}
+          secondaryAction={{ label: "Explore Facilities", href: "/infrastructure" }}
+        />
       </div>
-    );
-  };
-  
-  export default Admissions;
-  
+    </>
+  );
+};
+
+export default Admissions;

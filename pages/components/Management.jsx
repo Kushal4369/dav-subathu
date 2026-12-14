@@ -1,57 +1,97 @@
-import React from 'react'
+import React from "react";
+
+const LEADERS = [
+  {
+    name: "Mr. Yashpal Thakur",
+    role: "Chairman",
+    image: "/Yashpal Thakur.png",
+    alt: "Mr. Yashpal Thakur, Chairman of D.A.V. Subathu",
+    paragraphs: [
+      "Dear Students, Parents, and Staff,",
+      "It is my privilege to extend a warm welcome to each one of you to D.A.V. (Devbhoomi Adarsh Vidyalaya) Subathu. As the Chairman of this esteemed institution, I am delighted to share my thoughts and aspirations for our school. We believe in fostering a nurturing and inclusive environment where every student is encouraged to explore their potential, discover their passions, and reach for excellence.",
+      "Our primary goal is to provide a holistic education that focuses not only on academic achievement but also on overall character development—instilling values such as respect, integrity, and compassion. Our dedicated team of educators is committed to guiding our students with modern teaching methodologies, strong facilities, and a well-rounded curriculum.",
+      "I am confident that with the collective efforts of our students, parents, and staff, D.A.V. Subathu will continue to shine as a center of excellence in education. I look forward to a successful and fulfilling academic year and always welcome your valuable feedback and suggestions.",
+    ],
+  },
+  {
+    name: "Mrs. Tanuja Verma",
+    role: "Vice-Chairperson",
+    image: "/Vice-Chairperson.png",
+    alt: "Mrs. Tanuja Verma, Vice-Chairperson of D.A.V. Subathu",
+    paragraphs: [
+      "Dear Students, Parents, and School Community,",
+      "It is with great pleasure that I address you as the Vice-Chairperson of D.A.V. (Devbhoomi Adarsh Vidyalaya) Subathu. We are dedicated to providing a supportive environment where students acquire academic knowledge alongside essential life skills, values, and a strong sense of responsibility.",
+      "Our focus is on helping students discover their passions, talents, and individuality—encouraging them to remain curious, creative, and critical thinkers. Our dedicated faculty plays a pivotal role in mentoring students every step of the way, while the involvement and open communication of parents remain invaluable to every child's growth.",
+      "Alongside academic learning, we strongly emphasize extracurricular activities and character development so our students grow into confident, compassionate, and socially responsible individuals. Thank you for entrusting us with the education of your children.",
+    ],
+  },
+  {
+    name: "Mr. Naresh Jamwal",
+    role: "Principal",
+    image: "/Principal.png",
+    alt: "Mr. Naresh Jamwal, Principal of D.A.V. Subathu",
+    paragraphs: [
+      "Dear Parents and Students,",
+      "The motto of our school is Dedication, Determination, and Discipline, and I believe these principles should be practiced by everyone—not merely spoken aloud. Students must learn to share, care, and remain sensitive toward the world around them: standing by friends in difficult times, radiating goodwill, and carrying themselves with grace and humility.",
+      "By developing self-discipline, positive habits, and resilience, students learn to channel their energy constructively and reduce everyday stress. Our school offers diverse academic and co-curricular opportunities so every learner can recognize and harness their strengths, supported wholeheartedly by our management and faculty.",
+      "Develop within yourselves a sincere desire to achieve and keep alive a childlike curiosity for learning something new every day. We look forward to working in close partnership with parents and well-wishers to help every student enjoy rewarding, successful years ahead.",
+    ],
+  },
+];
 
 const Management = () => {
-    return (
-        <div className='flex flex-col gap-10'>
+  return (
+    <div className="space-y-6">
+      {LEADERS.map((leader, idx) => (
+        <article
+          key={leader.name}
+          className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div
+              className={`lg:col-span-4 ${
+                idx % 2 === 1 ? "lg:order-2" : ""
+              }`}
+            >
+              <div className="aspect-square max-w-[280px] mx-auto overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-sm">
+                <img
+                  src={leader.image}
+                  alt={leader.alt}
+                  loading="lazy"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            </div>
 
-            {/* Chairman Section */}
-            
-
-            <p className='w-full md:w-full p-2 pl-8 pr-8 font-serif text-blue-950 font-medium text-md'>
-            <img className="w-[300px] lg:w-[400px] p-1 float-left mr-10" src="/Yashpal Thakur.png" alt="Sunset in the mountains" />
-                    Dear Students, Parents, and Staff, <br />
-                    It is my privilege to extend a warm welcome to each one of you to to D. A. V. (Devbhoomi Adarsh Vidyalya) Subathu. As the Chairman of this esteemed institution, I am delighted to share my thoughts and aspirations for our school. At D. A. V. (Devbhoomi Adarsh Vidyalya) Subathu we believe in fostering a nurturing and inclusive environment where every student is encouraged to explore their potential, discover their passions, and reach for excellence. Our primary goal is to provide a holistic education that not only focuses on academic achievement but also on the overall development of our students. <br />
-                    Our dedicated team of educators is committed to inspiring and guiding our students to become responsible, ethical, and lifelong learners. We take pride in our modern teaching methodologies, state-of-the-art facilities, and a rich curriculum that prepares our students to face the challenges of the 21st century.<br />
-                    In addition to academic pursuits, we also emphasize character development, instilling values such as respect, integrity, and compassion. We aim to nurture well-rounded individuals who can contribute positively to society. I am confident that with the collective efforts of our students, parents, and staff, D.A.V. Subathu will continue to shine as a beacon of excellence in education. Together, we will create a brighter future for our students.<br />
-                    I look forward to a successful and fulfilling academic year, and I am always open to your valuable feedback and suggestions. Let us work together to make D. A. V. (Devbhoomi Adarsh Vidyalya) Subathu a place of growth, learning, and achievement. Thank you for choosing D. A. V. (Devbhoomi Adarsh Vidyalya) Subathu, and I wish all our students a wonderful and enriching educational experience.
+            <div
+              className={`lg:col-span-8 space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed ${
+                idx % 2 === 1 ? "lg:order-1" : ""
+              }`}
+            >
+              <div className="border-b border-slate-100 pb-3">
+                <h3 className="text-xl font-bold text-slate-900">
+                  {leader.name}
+                </h3>
+                <p className="text-sm font-semibold text-blue-700">
+                  {leader.role}
                 </p>
-
-
-
-            {/* Vice-Chairperson Section */}           
-
-            <p className='w-full md:w-full p-2 pl-8 pr-8 font-serif text-blue-950 font-medium text-md'>
-            <img className="w-[300px] lg:w-[400px] p-1 float-right ml-10" src="/Vice-Chairperson.png" alt="Sunset in the mountains" />
-
-            Dear Students, Parents, and School Community, <br/>
-                    It is with great pleasure and excitement that I address you as the Vice Chairman of D. A. V. (Devbhoomi Adarsh Vidyalya) Subathu. At D. A. V. (Devbhoomi Adarsh Vidyalya) Subathu, we are dedicated to providing a nurturing environment where students can not only acquire knowledge but also develop essential life skills, values, and a sense of responsibility. Our commitment to holistic education is unwavering, and we continuously seek ways to enhance the educational experience of our students. <br />
-                    Our focus is on helping students discover their passions, talents, and individuality. We encourage them to be curious, creative, and critical thinkers who can adapt to an ever-changing world. Our dedicated faculty plays a pivotal role in this, guiding and mentoring our students every step of the way. <br />
-                    As the Vice-Chairwoman, Your support and involvement in your child's education are invaluable. We encourage an open line of communication, and your feedback is highly regarded. Together, we can ensure that each child receives the best possible education. <br />
-                    I also emphasize the importance of extracurricular activities and character development. We want our students to not only excel academically but also be well-rounded individuals who are compassionate, socially responsible, and capable of making positive contributions to society. I am excited about the journey ahead, and I am confident that together with the Chairman, our dedicated staff, and our enthusiastic students, we will continue to set new benchmarks in education.<br />
-                    Thank you for entrusting us with the education of your children. I look forward to a rewarding and successful academic year ahead.
+              </div>
+              {leader.paragraphs.map((paragraph, pIdx) => (
+                <p
+                  key={pIdx}
+                  className={
+                    pIdx === 0 ? "font-semibold text-slate-900" : undefined
+                  }
+                >
+                  {paragraph}
                 </p>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+};
 
-
-            {/* Principal Section */}
-
-            <p className='w-full md:w-full p-2 pl-8 pr-8 font-serif text-blue-950 font-medium text-md'>
-            <img className="w-[300px] lg:w-[400px] p-1 float-left mr-10" src="/Principal.png" alt="Sunset in the mountains" />
-                    Dear Parents, <br/>
-                    The Motto of the school is Dedication, Determination and Discipline and I believe it should be followed by everyone. <br/>
-                    This thinking should be inculcated in everyone, not just spoken out loud. Students must learn to share and care and become sensitive towards the world around them. Sensitive is the ability to look at people’s problems as your own, having a heart that beats for the welfare of all, the magnanimity of character to standby a friend in trouble times, the nobility of a soul that makes sure that it radiates happiness and generates a smile on all faces, a heartfelt compassion for all bonds of humanity and the grace and humanity to bow before the Almighty. <br/>
-                    Social norms are the rules that a society uses for appropriate and in appropriate values, beliefs, attitude and behaviors. When an individual deviates from these conventional and social rules of society, stress sets in. We can learn to control our response to situations and develop techniques that will reduce the effect of stress on our mental and physical health. <br/>
-                    Dear children, you are lucky that you are studying in one of the finest schools in the area of Subathu. Your education system of era’s variety of ways in which you can recognize and harness your talents. The managements of the school always ready to support your productive endeavors. Take full advantage of all the values that are open to you and you will soon find that there is no place for any kind of negative stress in your life. Develop with in yourselves a burning desire to achieve and keep alive the child like curiosity for learning something in every day, and I promise that there will never be a dull moment in your life. We look forward to work in partnership with all the stakeholders, and helping each of our students to have successful years ahead. <br/>
-
-                </p>
-
-            <span className='text-center font-medium text-3xl p-2 font-serif bg-blue-700 text-white'>All The Best!!! </span>
-
-
-        </div>
-
-
-
-    )
-}
-
-export default Management
+export default Management;

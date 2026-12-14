@@ -4,20 +4,40 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #ededed;
-    --foreground: #171717;
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 /* Multiline-String-Render */
@@ -25,78 +45,85 @@ body {
   white-space: pre-line;
 }
 
-/* In your global CSS if not using Tailwind plugins */
-@keyframes fadeIn {
+/* Tactile button press feedback */
+.btn-press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Choreographed hero entrance (runs off main thread on compositor) */
+.hero-stagger > * {
+  animation: heroEnter 520ms var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.hero-media-enter {
+  animation: heroMediaSettle 750ms var(--ease-out) both;
+}
+
+@keyframes heroEnter {
   from {
     opacity: 0;
-    transform: scale(0.95);
+    transform: translateY(10px);
+  }
+}
+
+@keyframes heroMediaSettle {
+  from {
+    transform: scale(1.04);
   }
   to {
-    opacity: 1;
     transform: scale(1);
   }
 }
 
-.animate-fadeIn {
-  animation: fadeIn 0.3s ease-out forwards;
-}
-/* Events Carousel Styles */
-.events-carousel-container {
-  width: 100%;
-  max-width: 900px;
-  margin: 2rem auto;
-  padding: 1rem;
-  background: #f8fafc;
-  border-radius: 1rem;
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+/* Seamless vertical announcement scroll */
+@keyframes noticesScroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
 }
 
-.events-carousel {
-  display: flex;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  gap: 1.5rem;
-  padding-bottom: 1rem;
+.notices-track {
+  animation: noticesScroll 36s linear infinite;
+  will-change: transform;
 }
 
-.carousel-card {
-  flex: 0 0 300px;
-  background: #fff;
-  border-radius: 0.75rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1rem 0.5rem;
-  position: relative;
+.notices-container:hover .notices-track,
+.notices-container:focus-within .notices-track,
+.notices-track[data-paused="true"] {
+  animation-play-state: paused;
 }
 
-.carousel-card:hover {
-  transform: translateY(-4px) scale(1.03);
-  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.15);
-}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stagger > * {
+    animation-name: heroFade;
+    animation-duration: 240ms;
+    animation-delay: 0ms;
+  }
 
-.carousel-card.expanded {
-  z-index: 2;
-  transform: scale(1.08);
-  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.18);
-}
+  .hero-media-enter {
+    animation: none;
+  }
 
-.carousel-thumbnail {
-  width: 100%;
-  max-width: 260px;
-  border-radius: 0.5rem;
-  margin-bottom: 0.75rem;
-  object-fit: cover;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-}
+  .notices-track {
+    animation: none;
+  }
 
-.carousel-title {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #3730a3;
-  margin-top: 0.5rem;
-  text-align: center;
+  @keyframes heroFade {
+    from {
+      opacity: 0;
+    }
+  }
 }
