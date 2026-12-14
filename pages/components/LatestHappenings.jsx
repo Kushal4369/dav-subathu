@@ -1,17 +1,15 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
   X,
   Calendar,
   MapPin,
-  Sparkles,
   ArrowRight,
   Camera,
-  Layers,
   ExternalLink,
 } from "lucide-react";
 
@@ -25,6 +23,7 @@ export default function LatestHappenings() {
   const [touchEnd, setTouchEnd] = useState(null);
   const carouselRef = useRef(null);
   const detailsRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
 
   // Handle keyboard navigation for modal (Esc to close, Left/Right for photos)
   useEffect(() => {
@@ -139,19 +138,21 @@ export default function LatestHappenings() {
   };
 
   return (
-    <section className="py-16 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden">
+    <section
+      id="latest-happenings"
+      className="rounded-2xl md:rounded-3xl border border-slate-200/80 bg-gradient-to-b from-slate-50 via-white to-slate-50 py-10 md:py-14 px-5 sm:px-8 md:px-10 relative overflow-hidden"
+    >
       {/* Decorative background glows */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-100/50 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-100/40 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-100/30 rounded-full blur-3xl pointer-events-none -z-10" />
 
-      <div className="container mx-auto px-4 md:px-8">
+      <div>
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs md:text-sm font-semibold tracking-wide uppercase mb-3 shadow-sm">
-              <Sparkles className="w-4 h-4 text-blue-600 animate-spin-slow" />
-              Campus Life & Activities
-            </div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-blue-700 mb-1.5">
+              Campus Life &amp; Activities
+            </p>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
               Latest Happenings
             </h2>
@@ -164,16 +165,18 @@ export default function LatestHappenings() {
           {/* Carousel Navigation Buttons */}
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => scrollCarousel("left")}
               aria-label="Previous happenings"
-              className="p-3 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50 shadow-sm active:scale-95 transition-all duration-200"
+              className="btn-press p-3 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50 shadow-sm"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
+              type="button"
               onClick={() => scrollCarousel("right")}
               aria-label="Next happenings"
-              className="p-3 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50 shadow-sm active:scale-95 transition-all duration-200"
+              className="btn-press p-3 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50 shadow-sm"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -190,8 +193,8 @@ export default function LatestHappenings() {
         {/* Carousel Container */}
         <div
           ref={carouselRef}
-          className="flex gap-6 overflow-x-auto pb-6 pt-2 scroll-smooth snap-x snap-mandatory scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-transparent -mx-4 px-4 md:mx-0 md:px-0"
-          style={{ scrollbarWidth: "thin" }}
+          className="flex gap-6 overflow-x-auto pb-4 pt-2 scroll-smooth snap-x snap-mandatory scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-transparent"
+          style={{ scrollbarWidth: "thin", touchAction: "pan-y" }}
         >
           {happeningsData.map((item) => (
             <div
@@ -205,7 +208,7 @@ export default function LatestHappenings() {
                   openHappening(item);
                 }
               }}
-              className="group relative flex-none w-[290px] sm:w-[330px] md:w-[360px] snap-start bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+              className="group relative flex-none w-[280px] sm:w-[320px] md:w-[350px] snap-start bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-0.5 hover:border-blue-200 transition-[transform,box-shadow,border-color] duration-200 cursor-pointer flex flex-col justify-between active:scale-[0.99]"
             >
               {/* Image Container */}
               <div className="relative h-56 w-full overflow-hidden bg-slate-100">
@@ -292,17 +295,18 @@ export default function LatestHappenings() {
 
             {/* Modal Box */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              transition={{ type: "spring", stiffness: 320, damping: 28 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
               className="relative w-full max-w-5xl bg-white rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col lg:flex-row max-h-[92vh] border border-slate-200"
             >
               {/* Close Button Top Right */}
               <button
+                type="button"
                 onClick={closeModal}
                 aria-label="Close details"
-                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 p-2.5 rounded-full bg-white/90 hover:bg-white text-slate-700 hover:text-slate-900 shadow-md backdrop-blur-md transition-all hover:rotate-90 duration-200"
+                className="btn-press absolute top-3 right-3 sm:top-4 sm:right-4 z-20 p-2.5 rounded-full bg-white/90 hover:bg-white text-slate-700 hover:text-slate-900 shadow-md backdrop-blur-md"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -316,15 +320,15 @@ export default function LatestHappenings() {
                   onTouchMove={handleTouchMove}
                   onTouchEnd={handleTouchEnd}
                 >
-                  <AnimatePresence mode="wait">
+                  <AnimatePresence mode="popLayout" initial={false}>
                     <motion.img
-                      key={activePhotoIndex}
+                      key={`${selectedHappening.id}-${activePhotoIndex}`}
                       src={selectedHappening.images[activePhotoIndex]}
                       alt={`${selectedHappening.title} - Photo ${activePhotoIndex + 1}`}
-                      initial={{ opacity: 0, scale: 0.98 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 1.02 }}
-                      transition={{ duration: 0.25 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
                       className="max-h-[280px] sm:max-h-[360px] lg:max-h-[460px] w-full object-contain pointer-events-none"
                     />
                   </AnimatePresence>
@@ -397,7 +401,7 @@ export default function LatestHappenings() {
               {/* RIGHT SIDE: Rich Description & Details */}
               <div
                 ref={detailsRef}
-                className="lg:w-5/12 p-6 sm:p-7 lg:p-8 pr-12 sm:pr-14 flex flex-col justify-between overflow-y-auto max-h-[380px] sm:max-h-[420px] lg:max-h-[580px] scroll-smooth"
+                className="lg:w-5/12 p-6 sm:p-7 lg:p-8 pr-12 sm:pr-14 flex flex-col justify-between overflow-y-auto overscroll-contain max-h-[380px] sm:max-h-[420px] lg:max-h-[580px] scroll-smooth"
               >
                 <div>
                   {/* Category & Date Header */}
@@ -438,8 +442,7 @@ export default function LatestHappenings() {
                   {/* Key Highlights */}
                   {selectedHappening.highlights && (
                     <div className="mt-5">
-                      <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                      <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2.5">
                         Key Highlights
                       </h4>
                       <ul className="space-y-2">
@@ -481,7 +484,7 @@ export default function LatestHappenings() {
                   <Link
                     href="/events-gallery"
                     onClick={closeModal}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold hover:bg-blue-700 shadow-md shadow-blue-600/20 active:scale-95 transition-all text-center"
+                    className="btn-press w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold hover:bg-blue-700 shadow-md shadow-blue-600/20 text-center"
                   >
                     All Events & Gallery
                     <ExternalLink className="w-3.5 h-3.5" />

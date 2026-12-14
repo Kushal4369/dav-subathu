@@ -14,6 +14,7 @@ import {
   ChevronRight,
   ClipboardList,
   ExternalLink,
+  FileSpreadsheet,
   FileText,
   FlaskConical,
   Globe,
@@ -24,13 +25,13 @@ import {
   Library,
   Mail,
   MapPin,
-  Megaphone,
   Palette,
   Phone,
   Search,
   ShieldCheck,
   Table2,
   Trophy,
+  Users,
   X,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
@@ -116,6 +117,17 @@ const JOBS = [
     ],
   },
   {
+    id: "ntt",
+    title: "NTT (Nursery Teacher)",
+    category: "Teaching",
+    qualificationGroup: "ntt",
+    icon: Users,
+    qualifications: [
+      "Bachelor's Degree (Graduation) with at least 50% marks from a recognized university.",
+      "Diploma in Nursery Teacher Training (NTT) / Pre-School Education / Early Childhood Care and Education (ECCE) of at least two years duration from a recognized institution.",
+    ],
+  },
+  {
     id: "it-teacher",
     title: "IT Teacher",
     category: "Specialist & Activity",
@@ -153,6 +165,17 @@ const JOBS = [
     icon: Library,
     qualifications: [
       "Bachelor's Degree in Library Science (B.Lib. / B.Lib.I.Sc.) OR Graduate with a Diploma in Library Science from a recognized university/institution.",
+    ],
+  },
+  {
+    id: "clerk",
+    title: "Clerk",
+    category: "Administration",
+    qualificationGroup: "clerk",
+    icon: FileSpreadsheet,
+    qualifications: [
+      "Bachelor's Degree in any discipline (preferably B.Com.) from a recognized university.",
+      "Proficiency in MS Office (Word, Excel), Tally, and typing in English and Hindi.",
     ],
   },
   {
@@ -282,20 +305,20 @@ export default function VacanciesPage() {
   }, [selectedJob]);
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-16">
+    <div className="pb-12">
       <Head>
         <title>
-          Vacancies & Recruitment Notification - Devbhoomi Adarsh Vidyalya,
+          Vacancies &amp; Recruitment Notification - Devbhoomi Adarsh Vidyalaya,
           Subathu
         </title>
         <meta
           name="description"
-          content="Recruitment notification, post-wise educational qualifications, selection process, and application instructions for Devbhoomi Adarsh Vidyalya, Subathu."
+          content="Recruitment notification, post-wise educational qualifications, selection process, and application instructions for Devbhoomi Adarsh Vidyalaya, Subathu."
         />
       </Head>
 
       {/* Hero Notification Banner */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white shadow-xl mb-10">
+      <section className="relative overflow-hidden rounded-2xl md:rounded-3xl bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white shadow-xl mb-10">
         <div
           className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl"
           aria-hidden="true"
@@ -306,19 +329,30 @@ export default function VacanciesPage() {
         />
 
         <div className="relative px-6 py-10 md:px-12 md:py-14">
-          <div className="max-w-4xl mx-auto text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/30 bg-white/10 px-4 py-1.5 text-xs md:text-sm font-semibold uppercase tracking-wider text-blue-100 backdrop-blur-sm mb-4">
-              <Megaphone className="h-4 w-4 text-amber-300" />
+          <div className="max-w-4xl mx-auto text-center hero-stagger">
+            <p
+              style={{ "--delay": "0ms" }}
+              className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-amber-300 mb-3"
+            >
               Recruitment Notification
-            </span>
+            </p>
 
-            <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-3">
-              Devbhoomi Adarsh Vidyalya
+            <h1
+              style={{ "--delay": "0ms" }}
+              className="text-3xl md:text-5xl font-bold tracking-tight mb-3"
+            >
+              Devbhoomi Adarsh Vidyalaya
             </h1>
-            <p className="text-base md:text-lg text-blue-100 font-medium">
+            <p
+              style={{ "--delay": "60ms" }}
+              className="text-base md:text-lg text-blue-100 font-medium"
+            >
               Subathu, Distt. Solan (H.P.)
             </p>
-            <p className="text-sm md:text-base text-blue-200/90 mt-1">
+            <p
+              style={{ "--delay": "90ms" }}
+              className="text-sm md:text-base text-blue-200/90 mt-1"
+            >
               Vill. Kalyan (Near Kainchi Mod), P.O. Subathu, Teh. Kasauli,
               Distt. Solan, HP-173206
             </p>
@@ -359,24 +393,24 @@ export default function VacanciesPage() {
             {/* Hero Action Buttons */}
             <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
               <a
-                href="mailto:davsubathu@gmail.com?subject=Recruitment%20Application%20-%20Devbhoomi%20Adarsh%20Vidyalya"
-                className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-md hover:bg-amber-300 transition"
+                href="mailto:davsubathu@gmail.com?subject=Recruitment%20Application%20-%20Devbhoomi%20Adarsh%20Vidyalaya"
+                className="btn-press inline-flex items-center gap-2 rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-md hover:bg-amber-300"
               >
                 <Mail className="h-4 w-4" />
                 Email Resume
               </a>
               <a
-                href="https://wa.me/919317427672?text=Hello%2C%20I%20would%20like%20to%20apply%20for%20a%20vacancy%20at%20Devbhoomi%20Adarsh%20Vidyalya%2C%20Subathu."
+                href="https://wa.me/919317427672?text=Hello%2C%20I%20would%20like%20to%20apply%20for%20a%20vacancy%20at%20Devbhoomi%20Adarsh%20Vidyalaya%2C%20Subathu."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-emerald-600 transition"
+                className="btn-press inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-emerald-600"
               >
                 <FaWhatsapp className="h-4 w-4" />
                 WhatsApp
               </a>
               <a
                 href="#how-to-apply"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/20 transition"
+                className="btn-press inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/20"
               >
                 How to Apply
                 <ChevronRight className="h-4 w-4" />
@@ -474,7 +508,7 @@ export default function VacanciesPage() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search post or qualification..."
               aria-label="Search post or qualification"
-              className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-8 text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-8 text-base sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
             />
             {searchQuery && (
               <button
@@ -662,10 +696,9 @@ export default function VacanciesPage() {
               </div>
             </div>
 
-            <span className="inline-flex items-center gap-2 self-start md:self-auto rounded-full bg-amber-100 border border-amber-200 px-4 py-1.5 text-sm font-semibold text-amber-900">
-              <Calendar className="h-4 w-4 text-amber-700" />
+            <p className="text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3.5 py-2 self-start md:self-auto">
               Submit before {LAST_DATE_TO_APPLY}
-            </span>
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
@@ -843,7 +876,7 @@ export default function VacanciesPage() {
                 id="school-address-heading"
                 className="text-2xl md:text-3xl font-bold"
               >
-                Devbhoomi Adarsh Vidyalya
+                Devbhoomi Adarsh Vidyalaya
               </h2>
 
               <div className="space-y-2.5 text-slate-200 pt-1">
@@ -946,11 +979,11 @@ export default function VacanciesPage() {
             aria-labelledby="modal-job-title"
           >
             <motion.div
-              className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 md:p-8 shadow-2xl"
-              initial={{ scale: 0.95, opacity: 0 }}
+              className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-2xl bg-white p-6 md:p-8 shadow-2xl"
+              initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -1019,20 +1052,20 @@ export default function VacanciesPage() {
               <div className="flex flex-wrap gap-3">
                 <a
                   href={`mailto:davsubathu@gmail.com?subject=${encodeURIComponent(
-                    `Application for ${selectedJob.title} - Devbhoomi Adarsh Vidyalya`
+                    `Application for ${selectedJob.title} - Devbhoomi Adarsh Vidyalaya`
                   )}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition"
+                  className="btn-press inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
                 >
                   <Mail className="h-4 w-4" />
                   Apply via Email
                 </a>
                 <a
                   href={`https://wa.me/919317427672?text=${encodeURIComponent(
-                    `Hello, I am interested in applying for the post of ${selectedJob.title} at Devbhoomi Adarsh Vidyalya, Subathu.`
+                    `Hello, I am interested in applying for the post of ${selectedJob.title} at Devbhoomi Adarsh Vidyalaya, Subathu.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 transition"
+                  className="btn-press inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
                 >
                   <FaWhatsapp className="h-4 w-4" />
                   Apply via WhatsApp
@@ -1040,7 +1073,7 @@ export default function VacanciesPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedJob(null)}
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition ml-auto"
+                  className="btn-press inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 ml-auto"
                 >
                   Close
                 </button>

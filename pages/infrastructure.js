@@ -1,123 +1,126 @@
+import Head from "next/head";
+import PageHero from "@/components/PageHero";
+import ParallaxPhoto from "@/components/ParallaxPhoto";
+import CallToActionBanner from "@/components/CallToActionBanner";
+
+const FACILITIES = [
+  {
+    title: "Modern Library",
+    description:
+      "A well-stocked library with thousands of books, reference volumes, and quiet study tables.",
+    image: "/Library.png",
+    alt: "Students reading in the D.A.V. Subathu Library",
+    range: [-14, 14],
+  },
+  {
+    title: "Advanced Science Labs",
+    description:
+      "Equipped laboratories for physics, chemistry, and biology to encourage hands-on experimentation.",
+    image: "/Science Lab.png",
+    alt: "Students performing experiments in the Science Lab",
+    range: [14, -14],
+  },
+  {
+    title: "Sports Ground",
+    description:
+      "Expansive outdoor courts and sports grounds for athletics, cricket, basketball, and team games.",
+    image: "/sports.png",
+    alt: "D.A.V. Subathu sports ground and student athletics",
+    range: [-14, 14],
+  },
+  {
+    title: "Computer Lab",
+    description:
+      "Dedicated computing workstations supporting digital literacy, coding, and practical IT skills.",
+    image: "/Computer Lab.png",
+    alt: "D.A.V. Subathu Computer Lab",
+    range: [14, -14],
+  },
+  {
+    title: "Interactive Activity Room",
+    description:
+      "Where fun meets learning—an open, cushioned space designed for creative play and group activities.",
+    image: "/Activity Room.png",
+    alt: "D.A.V. Subathu Interactive Activity Room",
+    range: [-14, 14],
+  },
+  {
+    title: "Music and Dance Room",
+    description:
+      "Equipped with musical instruments and floor space where rhythm, music, and cultural dance come alive.",
+    image: "/Music Room.png",
+    alt: "D.A.V. Subathu Music and Dance Room",
+    range: [14, -14],
+  },
+];
+
 const Infrastructure = () => {
-    return (
-      <div>
-        {/* Hero Section */}
-        <section className="bg-gradient-to-r from-indigo-600 to-purple-500 text-white py-20">
-          <div className="container mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Infrastructure</h1>
-            <p className="text-lg md:text-xl">
-              Explore our world-class facilities designed to foster learning,
-              creativity, and growth.
+  return (
+    <>
+      <Head>
+        <title>Infrastructure — D.A.V. (Devbhoomi Adarsh Vidyalaya), Subathu</title>
+        <meta
+          name="description"
+          content="Explore the library, science labs, computer lab, sports ground, activity room, and music room at D.A.V. Subathu."
+        />
+      </Head>
+
+      <div className="space-y-12 md:space-y-16 pb-10">
+        <PageHero
+          eyebrow="Campus Facilities"
+          title="Our Infrastructure"
+          subtitle="Explore our learning spaces and campus facilities designed to foster curiosity, practical learning, and holistic development."
+          primaryAction={{ label: "Schedule a Campus Visit", href: "/contact" }}
+          secondaryAction={{ label: "Admissions", href: "/admissions" }}
+        />
+
+        <section aria-labelledby="facilities-heading">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-blue-700 mb-2">
+              Facilities Overview
             </p>
-          </div>
-        </section>
-        
-  
-        {/* Facilities Overview */}
-        <section className="py-16 bg-gray-50">
-          <div className="container mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-8 text-gray-800">
-              State-of-the-Art Facilities
+            <h2
+              id="facilities-heading"
+              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900"
+            >
+              Built for Learning &amp; Growth
             </h2>
-            <p className="text-lg text-gray-600 mb-6">
-              We are proud to offer modern facilities to support academic
-              excellence, extracurricular activities, and holistic development.
+            <p className="mt-2 text-slate-600 text-sm sm:text-base">
+              Modern classrooms, practical labs, reading rooms, and outdoor
+              grounds across our Subathu campus.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {/* Facility 1 */}
-              <div className="p-6 bg-white border rounded-lg shadow-lg hover:shadow-xl transition duration-300">
-                <img
-                  src="/Library.png"
-                  alt="Library"
-                  className="rounded-lg mb-4"
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {FACILITIES.map((facility) => (
+              <article
+                key={facility.title}
+                className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-blue-200 flex flex-col"
+              >
+                <ParallaxPhoto
+                  src={facility.image}
+                  alt={facility.alt}
+                  range={facility.range}
+                  className="aspect-[4/3] w-full rounded-xl mb-4"
                 />
-                <h3 className="text-xl font-semibold mb-2 text-indigo-600">
-                  Modern Library
+                <h3 className="text-lg font-bold text-slate-900 mb-1.5">
+                  {facility.title}
                 </h3>
-                <p className="text-gray-600">
-                  A well-stocked library with thousands of books, e-resources, and
-                  study areas.
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {facility.description}
                 </p>
-              </div>
-              {/* Facility 2 */}
-              <div className="p-6 bg-white border rounded-lg shadow-lg hover:shadow-xl transition duration-300">
-                <img
-                  src="/Science Lab.png"
-                  alt="Science Lab"
-                  className="rounded-lg mb-4"
-                />
-                <h3 className="text-xl font-semibold mb-2 text-indigo-600">
-                  Advanced Science Labs
-                </h3>
-                <p className="text-gray-600">
-                  Fully equipped labs for physics, chemistry, and biology to
-                  encourage hands-on learning.
-                </p>
-              </div>
-              {/* Facility 3 */}
-              <div className="p-6 bg-white border rounded-lg shadow-lg hover:shadow-xl transition duration-300">
-                <img
-                  src="/sports.png"
-                  alt="Sports Ground"
-                  className="rounded-lg mb-4"
-                />
-                <h3 className="text-xl font-semibold mb-2 text-indigo-600">
-                  Sports Ground
-                </h3>
-                <p className="text-gray-600">
-                  Expansive sports grounds for football, cricket, basketball, and
-                  other activities.
-                </p>
-              </div>
-              {/* Facility 4 */}
-              <div className="p-6 bg-white border rounded-lg shadow-lg hover:shadow-xl transition duration-300">
-                <img
-                  src="/Computer Lab.png"
-                  alt="Computer Lab"
-                  className="rounded-lg mb-4"
-                />
-                <h3 className="text-xl font-semibold mb-2 text-indigo-600">
-                  Computer Lab
-                </h3>
-                <p className="text-gray-600">
-                  A fully equipped space for hands-on learning in computing and digital skills.
-                </p>
-              </div>
-              {/* Facility 5 */}
-              <div className="p-6 bg-white border rounded-lg shadow-lg hover:shadow-xl transition duration-300">
-                <img
-                  src="/Activity Room.png"
-                  alt="Activity Room"
-                  className="rounded-lg mb-4"
-                />
-                <h3 className="text-xl font-semibold mb-2 text-indigo-600">
-                  Interactive Activity Room
-                </h3>
-                <p className="text-gray-600">
-                  Where fun meets learning – the perfect place to explore, play, and grow!
-                </p>
-              </div>
-              {/* Facility 6 */}
-              <div className="p-6 bg-white border rounded-lg shadow-lg hover:shadow-xl transition duration-300">
-                <img
-                  src="/Music Room.png"
-                  alt="Music and Dance Room"
-                  className="rounded-lg mb-4"
-                />
-                <h3 className="text-xl font-semibold mb-2 text-indigo-600">
-                  Music and Dance Room
-                </h3>
-                <p className="text-gray-600">
-                  Feel the beat, express the soul – where music and dance come to life!
-                </p>
-              </div>
-            </div>
+              </article>
+            ))}
           </div>
         </section>
-  
+
+        <CallToActionBanner
+          heading="Visit Our Campus in Subathu"
+          description="Experience our classrooms, laboratories, and campus environment firsthand. Contact us to arrange a guided school visit."
+        />
       </div>
-    );
-  };
-  
-  export default Infrastructure;
-  
+    </>
+  );
+};
+
+export default Infrastructure;
