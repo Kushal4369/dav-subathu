@@ -1,6 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Briefcase, Calendar, FileCheck2, GraduationCap } from "lucide-react";
+import { ArrowRight, BookOpen, Briefcase, Calendar, FileCheck2, GraduationCap, ShieldCheck } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import ParallaxPhoto from "@/components/ParallaxPhoto";
 import WhyChooseGrid from "@/components/WhyChooseGrid";
@@ -61,6 +61,13 @@ const QUICK_LINKS = [
     href: "/mandatory-disclosure",
     icon: FileCheck2,
     accent: "bg-indigo-50 text-indigo-700 border-indigo-200",
+  },
+  {
+    title: "Code of Conduct & Safe Campus",
+    detail: "CBSE norms, Anti-Tobacco (ToFEI) & POCSO",
+    href: "/code-of-conduct",
+    icon: ShieldCheck,
+    accent: "bg-rose-50 text-rose-700 border-rose-200",
   },
 ];
 

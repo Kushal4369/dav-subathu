@@ -58,10 +58,29 @@ const SchoolFooter = () => {
         {/* Contact Us Link Button */}
         <Link
           href="/contact"
-          className="btn-press inline-flex items-center justify-center rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold py-2.5 px-7 shadow-md mb-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="btn-press inline-flex items-center justify-center rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold py-2.5 px-7 shadow-md mb-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           Contact School
         </Link>
+
+        {/* Quick Policy & Info Links */}
+        <nav
+          aria-label="Footer links"
+          className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-300 mb-6"
+        >
+          <Link href="/admissions" className="hover:text-amber-300 transition-colors">
+            Admissions
+          </Link>
+          <Link href="/code-of-conduct" className="hover:text-amber-300 transition-colors">
+            Code of Conduct &amp; Anti-Tobacco
+          </Link>
+          <Link href="/mandatory-disclosure" className="hover:text-amber-300 transition-colors">
+            Mandatory Disclosure
+          </Link>
+          <Link href="/vacancies-page" className="hover:text-amber-300 transition-colors">
+            Vacancies
+          </Link>
+        </nav>
 
         {/* Social Media Icons */}
         <div className="flex items-center space-x-5">

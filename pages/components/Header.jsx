@@ -11,6 +11,7 @@ const navItems = [
   { name: "Admissions", path: "/admissions" },
   { name: "Events Gallery", path: "/events-gallery" },
   { name: "Infrastructure", path: "/infrastructure" },
+  { name: "Code of Conduct", path: "/code-of-conduct" },
   { name: "Contact", path: "/contact" },
   { name: "Vacancies", path: "/vacancies-page" },
   { name: "Mandatory Disclosure", path: "/mandatory-disclosure" },
@@ -56,10 +57,10 @@ const Header = () => {
             priority
           />
           <div className="leading-tight">
-            <span className="block text-sm sm:text-base font-bold tracking-tight text-white">
+            <span className="block text-sm sm:text-base font-bold tracking-tight text-white whitespace-nowrap">
               D.A.V. Subathu
             </span>
-            <span className="hidden sm:block text-[11px] font-medium text-blue-100/90">
+            <span className="hidden sm:block lg:hidden xl:block text-[11px] font-medium text-blue-100/90 whitespace-nowrap">
               CBSE Affiliation No. 630374
             </span>
           </div>
@@ -79,7 +80,7 @@ const Header = () => {
         </button>
 
         {/* Desktop Navigation */}
-        <ul className="hidden lg:flex items-center gap-1 xl:gap-2 text-sm xl:text-[15px] font-medium">
+        <ul className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 text-[13px] xl:text-sm font-medium">
           {navItems.map((item) => {
             const isActive = router.pathname === item.path;
             return (
@@ -87,7 +88,7 @@ const Header = () => {
                 <Link
                   href={item.path}
                   aria-current={isActive ? "page" : undefined}
-                  className={`btn-press relative inline-flex items-center whitespace-nowrap rounded-lg px-2.5 xl:px-3 py-1.5 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
+                  className={`btn-press relative inline-flex items-center whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-1.5 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
                     isActive
                       ? "bg-white text-blue-800 font-semibold shadow-sm"
                       : "text-white/95 hover:bg-white/15 hover:text-white"

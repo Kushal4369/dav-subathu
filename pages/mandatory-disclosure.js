@@ -144,6 +144,14 @@ const MandatoryDisclosure = () => {
           eyebrow="CBSE Compliance · Affiliation No. 630374"
           title="Mandatory Public Disclosure"
           subtitle="As per CBSE guidelines, official institutional certificates, safety clearances, academic calendars, and committee records are accessible below."
+          primaryAction={{
+            label: "Code of Conduct & Safe Campus",
+            href: "/code-of-conduct",
+          }}
+          secondaryAction={{
+            label: "Contact School Office",
+            href: "/contact",
+          }}
         />
 
         {/* Featured Disclosures */}
